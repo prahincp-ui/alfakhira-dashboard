@@ -3489,9 +3489,9 @@ async function parseAndSave(){
       else if(sl.match(/haunching|hounching/)){
         rate=r.haunching||0; workType='Haunching';
       }
-      // 6. BORDER — unified: Basatin border (any phrasing, kerb or tile) = AED 10.00/LM; other sites use standard tile_border rate
+      // 6. BORDER — unified: Basatin border (any phrasing, kerb or tile; AED 14.50/LM from invoice rate update, all dates; Site 597 stays 10.00) = AED 10.00/LM; other sites use standard tile_border rate
       else if(sl.match(/border/)){
-        rate = (lineSite==='basatin' || lineSite==='572') ? 10.00 : (r.tile_border||0); workType = 'Tile Border';
+        rate = (lineSite === 'basatin') ? 14.50 : (lineSite === '572' ? 10.00 : (r.tile_border||0)); workType = 'Tile Border';
       }
       // 6b. TILE REMOVAL — AED 7.00/m², no retention (not laying)
       else if(sl.match(/remov/) && sl.match(/taile|tile/)){
